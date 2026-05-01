@@ -1,0 +1,136 @@
+/* Modo Consultor: modal bloqueante de captura de marca comercial. Se
+   muestra al primer arranque, antes del bootstrap del orquestador. Cubre
+   la viewport con un overlay opaco para evitar que el operador interactúe
+   con el Canvas hasta haber escrito el nombre de su consultoría. */
+
+.consultor-brand-setup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.consultor-brand-setup__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.consultor-brand-setup__panel {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 28px 32px 24px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.consultor-brand-setup__header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.consultor-brand-setup__kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+.consultor-brand-setup__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fef3c7;
+}
+
+.consultor-brand-setup__description {
+  margin: 0;
+  color: #e2e8f0;
+}
+
+.consultor-brand-setup__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.consultor-brand-setup__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.consultor-brand-setup__input {
+  appearance: none;
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+  color: #f8fafc;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.consultor-brand-setup__input:focus {
+  outline: none;
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+}
+
+.consultor-brand-setup__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.consultor-brand-setup__error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(127, 29, 29, 0.45);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.consultor-brand-setup__cta {
+  appearance: none;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid #ca8a04;
+  background: #facc15;
+  color: #422e02;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.consultor-brand-setup__cta:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.consultor-brand-setup__cta:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.consultor-brand-setup__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
